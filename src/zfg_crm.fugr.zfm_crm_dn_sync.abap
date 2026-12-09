@@ -56,7 +56,8 @@ FUNCTION zfm_crm_dn_sync .
       lips~posnr,
       lips~matnr,
       lips~lfimg,
-      lips~vrkme
+      lips~vrkme,
+      lips~spart
       FROM likp
       JOIN lips ON likp~vbeln = lips~vbeln
       FOR ALL ENTRIES IN @it_xlikp
@@ -131,21 +132,6 @@ FUNCTION zfm_crm_dn_sync .
       WHEN 'C'.
         <main_data>-deliverystatus = 3 .
     ENDCASE.
-*    <main_data>-accountid      = <group>-kunnr .
-*    SELECT SINGLE
-*      b~smtp_addr
-*      FROM but021_fs AS a
-*      JOIN adr6 AS b
-*      ON a~addrnumber = b~addrnumber
-*      WHERE a~partner = @<group>-kunnr
-*      INTO @DATA(smtp_addr)
-*      .
-*    IF cl_abap_matcher=>matches( pattern = `^[a-zA-Z0-9._%+-]+@crm\.com$` text = to_lower( smtp_addr ) ) = abap_true.
-*      DATA(len) = strlen( smtp_addr ) - 8.
-*      <main_data>-accountid      = smtp_addr(len) .
-*    ELSE.
-*      <main_data>-accountid      = <group>-kunnr.
-*    ENDIF.
     <main_data>-accountid      = <group>-kunnr.
     LOOP AT GROUP <group> ASSIGNING FIELD-SYMBOL(<mem>).
       READ TABLE lt_vbfa ASSIGNING FIELD-SYMBOL(<lt_vbfa>) WITH KEY vbtyp_v = 'G' vbeln = <mem>-vbeln posnr = <mem>-posnr BINARY SEARCH.
@@ -157,6 +143,7 @@ FUNCTION zfm_crm_dn_sync .
       ELSE.
         CONTINUE.
       ENDIF.
+      <main_data>-spart           = <mem>-spart.
       INSERT INITIAL LINE INTO TABLE <main_data>-deliverydetail ASSIGNING FIELD-SYMBOL(<deliverydetail>).
       <deliverydetail>-name               = <mem>-posnr .
       <deliverydetail>-productid          = <mem>-matnr .

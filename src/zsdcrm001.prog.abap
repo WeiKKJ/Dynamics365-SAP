@@ -516,7 +516,12 @@ FORM fillfldct .
             'Z001  ' 'ZTCRM_SO_ITEM' 'Z001  ' '合同项目备注'  ,
             'WERKS ' 'ZTCRM_SO_ITEM' 'WERKS ' '工厂     '  ,
             'ACTION' 'ZTCRM_SO_ITEM' 'ACTION' '行状态   '  ,
-            'ZDCGC' 'ZTCRM_SO_ITEM' 'ZDCGC' '镀层公差'    .
+            'ZDCGC' 'ZTCRM_SO_ITEM' 'ZDCGC' '镀层公差'    ,
+            'ZCOLOR_TOP ' 'ZTCRM_SO_ITEM' 'ZCOLOR_TOP ' '参考面漆颜色'    ,
+            'ZCOLOR_BACK' 'ZTCRM_SO_ITEM' 'ZCOLOR_BACK' '参考背漆颜色'    ,
+            'ZIS_FILM' 'ZTCRM_SO_ITEM' 'ZIS_FILM' '是否覆膜'    ,
+            'ZIS_B' 'ZTCRM_SO_ITEM' 'ZIS_B' '是否含硼'    ,
+            'ZCOAT_BACK_TYPE' 'ZTCRM_SO_ITEM' 'ZCOAT_BACK_TYPE' '背面涂层种类'    .
     WHEN OTHERS.
       PERFORM catset TABLES gt_fldct_item USING:
             'POSNR ' 'ZTCRM_SO_ITEM' 'POSNR ' '项目     '  ,
@@ -632,7 +637,7 @@ FORM set_style USING VALUE(p_matnr) CHANGING p_item LIKE gs_item.
               AND mara~groes = @p_item-groes
               AND mara~houdus = @p_item-houdus
               AND mara~widths = @p_item-widths
-              AND mara~chandi = @p_item-chandi
+*              AND mara~chandi = @p_item-chandi
               AND mara~caizhi = @p_item-caizhi
               AND mara~yl2 = @p_item-yl2
               AND mara~yl3 = ''
@@ -649,7 +654,7 @@ FORM set_style USING VALUE(p_matnr) CHANGING p_item LIKE gs_item.
               AND mara~groes = @p_item-groes
               AND mara~houdus = @p_item-houdus
               AND mara~widths = @p_item-widths
-              AND mara~chandi = @p_item-chandi
+*              AND mara~chandi = @p_item-chandi
               AND mara~caizhi = @p_item-caizhi
               AND mara~yl2 = @p_item-yl2
               AND mara~yl3 = @p_item-yl3
